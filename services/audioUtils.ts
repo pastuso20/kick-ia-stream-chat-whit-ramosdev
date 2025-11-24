@@ -1,5 +1,12 @@
 import { Blob } from '@google/genai';
 
+// Constants
+export const AUDIO_CONSTANTS = {
+  SAMPLE_RATE_INPUT: 16000,
+  SAMPLE_RATE_OUTPUT: 24000,
+  BUFFER_SIZE: 4096,
+};
+
 export function createBlob(data: Float32Array): Blob {
   const l = data.length;
   const int16 = new Int16Array(l);
@@ -11,7 +18,7 @@ export function createBlob(data: Float32Array): Blob {
   }
   return {
     data: encode(new Uint8Array(int16.buffer)),
-    mimeType: 'audio/pcm;rate=16000',
+    mimeType: `audio/pcm;rate=${AUDIO_CONSTANTS.SAMPLE_RATE_INPUT}`,
   };
 }
 
