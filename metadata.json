@@ -1,0 +1,7 @@
+{
+  "name": "Stream Hype AI",
+  "description": "An interactive AI voice companion designed to hype up your stream and invite viewers to follow.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
